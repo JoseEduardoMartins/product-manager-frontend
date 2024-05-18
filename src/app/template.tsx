@@ -1,7 +1,7 @@
 'use client';
 
 import Footer from '@/components/footer';
-import Header from '@/components/header';
+import { Header } from '@/components/header';
 import { routeConfiguration } from '@/config/route';
 import { usePathname } from 'next/navigation';
 import { ReactNode, useLayoutEffect, useState } from 'react';

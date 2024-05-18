@@ -31,3 +31,9 @@ body {
     text-wrap: balance;
   }
 }
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  position: absolute;
+  right: 30px;
+}

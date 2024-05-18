@@ -1,13 +1,13 @@
 import { ReactNode } from 'react';
 import { FormProvider, UseFormReturn } from 'react-hook-form';
 
-type FormType = {
+export type FormType = {
   methods: UseFormReturn<any>;
   handleSubmit: (data: any) => void;
   children: ReactNode;
 };
 
-const Form = ({ methods, handleSubmit, children }: FormType) => {
+export const Form = ({ methods, handleSubmit, children }: FormType) => {
   return (
     <FormProvider {...methods}>
       <form
@@ -19,5 +19,3 @@ const Form = ({ methods, handleSubmit, children }: FormType) => {
     </FormProvider>
   );
 };
-
-export default Form;

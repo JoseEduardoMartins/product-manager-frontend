@@ -19,25 +19,29 @@ export const signUpSchema = z.object({
         })
         .join();
     }),
-  birthdate: z
+  birthdate: z.coerce
     .date({
       message: 'Campo de preenchimento obrigatório'
     })
     .refine((date) => date <= new Date(), {
-      message: 'A data de nascimento não pode ser no futuro'
+      message: 'Campo precisa ser uma data menor que a atual'
     })
     .refine((date) => calculateAge(date) >= 18, {
       message: 'Você deve ter pelo menos 18 anos para se cadastrar'
     }),
   phone: z
-    .string()
-    .min(1, 'Campo precisa de no minimo 1 caracter')
-    .max(11, 'Campo pode ter no maximo 11 caracteres')
+    .string({
+      message: 'Campo de preenchimento obrigatório'
+    })
+    .min(17, 'Campo precisa de no minimo 11 caracters')
+    .max(17, 'Campo pode ter no maximo 11 caracteres')
     .refine((value) => formatPhone(value)),
   tax_id: z
-    .string()
-    .refine((value) => (value.length === 11 ? validateCPF(value) : false), {
-      message: 'O Tax ID deve ser um CPF ou CNPJ válido'
+    .string({
+      message: 'Campo de preenchimento obrigatório'
+    })
+    .refine((value) => (value.length === 14 ? validateCPF(value) : false), {
+      message: 'Campo deve ser um CPF válido'
     }),
   email: z
     .string({
@@ -49,12 +53,6 @@ export const signUpSchema = z.object({
     .min(1, 'Campo precisa de no minimo 1 caracter')
     .max(150, 'Campo pode ter no maximo 150 caracteres'),
   password: z
-    .string({
-      message: 'Campo de preenchimento obrigatório'
-    })
-    .min(8, 'Campo precisa de no minimo 8 caracteres')
-    .max(50, 'Campo pode ter no maximo 50 caracteres'),
-  confirmPassword: z
     .string({
       message: 'Campo de preenchimento obrigatório'
     })

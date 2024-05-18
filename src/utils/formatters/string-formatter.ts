@@ -4,28 +4,25 @@ export type ApplyMaskType = {
 };
 
 export const applyMask = ({ value, mask }: ApplyMaskType): string => {
-  console.log({ value, mask });
-
   if (!value || !mask) return value;
 
-  let valorMascarado = '';
-  let valorIndex = 0;
+  const arrayValue = value.replace(/\D+/g, '').split('');
+  const arrayMask = mask.split('');
 
-  for (let i = 0; i < mask.length; i++) {
-    const maskChar = mask[i];
+  const valueLength = arrayValue.length;
+  let valueIndex = 0;
+  let response = '';
 
-    if (maskChar === '#') {
-      if (valorIndex < value.length) {
-        valorMascarado += value[valorIndex];
-        valorIndex++;
+  arrayMask.forEach((caracter) => {
+    if (valueIndex < valueLength) {
+      if (caracter === '#') {
+        response += arrayValue[valueIndex];
+        valueIndex++;
       } else {
-        // Se o valor acabar antes da máscara, adicionamos um espaço em branco
-        valorMascarado += ' ';
+        response += caracter;
       }
-    } else {
-      valorMascarado += maskChar;
     }
-  }
+  });
 
-  return valorMascarado;
+  return response;
 };

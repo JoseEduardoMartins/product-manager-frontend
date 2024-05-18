@@ -1,8 +1,8 @@
 import { ReactNode } from 'react';
 
-type ButtonType = { children: ReactNode };
+export type ButtonType = { children: ReactNode };
 
-const Button = ({ children }: ButtonType) => {
+export const Button = ({ children }: ButtonType) => {
   return (
     <button
       type="submit"
@@ -38,5 +38,3 @@ const Button = ({ children }: ButtonType) => {
     </button>
   );
 };
-
-export default Button;
