@@ -28,5 +28,35 @@ export const routeConfiguration = [
     path: '/cart',
     headerIsVisible: true,
     footerIsVisible: true
+  },
+  {
+    id: 6,
+    path: '/customer',
+    headerIsVisible: true,
+    footerIsVisible: true
+  },
+  {
+    id: 7,
+    path: '/customer/profile',
+    headerIsVisible: true,
+    footerIsVisible: true
+  },
+  {
+    id: 8,
+    path: '/customer/order',
+    headerIsVisible: true,
+    footerIsVisible: true
+  },
+  {
+    id: 9,
+    path: '/customer/wishlist',
+    headerIsVisible: true,
+    footerIsVisible: true
+  },
+  {
+    id: 9,
+    path: '/customer/settings',
+    headerIsVisible: true,
+    footerIsVisible: true
   }
 ];

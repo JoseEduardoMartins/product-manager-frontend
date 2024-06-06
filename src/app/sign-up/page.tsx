@@ -1,18 +1,10 @@
 'use client';
 
 import { Button, Form, FormField } from '@/components/form';
-import { AuthContext } from '@/contexts/AuthContext';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useContext } from 'react';
-import { useForm } from 'react-hook-form';
-import { SignUpType, signUpSchema } from './formUtils';
+import { useSignUp } from './useSignUp';
 
 const SignUp = () => {
-  const { signUp } = useContext(AuthContext);
-
-  const methods = useForm<SignUpType>({
-    resolver: zodResolver(signUpSchema)
-  });
+  const { methods, handleSubmit } = useSignUp();
 
   return (
     <main className="w-full min-h-screen bg-zinc-200 py-4 px-4">
@@ -25,7 +17,7 @@ const SignUp = () => {
             <h4 className="break-inside-avoid font-body text-xl font-bold ">
               Criar sua conta
             </h4>
-            <Form methods={methods} handleSubmit={signUp}>
+            <Form methods={methods} handleSubmit={handleSubmit}>
               <FormField label="Nome" name="name" type="text" required={true} />
               <FormField
                 label="Data de nascimento"

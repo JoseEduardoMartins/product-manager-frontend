@@ -59,5 +59,3 @@ export const signUpSchema = z.object({
     .min(8, 'Campo precisa de no minimo 8 caracteres')
     .max(50, 'Campo pode ter no maximo 50 caracteres')
 });
-
-export type SignUpType = z.infer<typeof signUpSchema>;

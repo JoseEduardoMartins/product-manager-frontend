@@ -60,8 +60,6 @@ export function AuthProvider({ children }: AuthProviderType) {
   const [user, setUser] = useState<User | null>(null);
 
   const isAuthenticated = !!user;
-  console.log(user);
-  console.log(isAuthenticated);
 
   async function signIn({ email, password }: SignInType) {
     const { user, token } = await signInRequest({ email, password });

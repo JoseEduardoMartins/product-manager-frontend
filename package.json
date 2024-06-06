@@ -12,10 +12,6 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^3.3.4",
-    "@swc/jest": "^0.2.36",
-    "@testing-library/jest-dom": "^6.4.2",
-    "@testing-library/react": "^14.2.2",
-    "@types/jest": "^29.5.12",
     "axios": "^1.6.8",
     "jest-environment-jsdom": "^29.7.0",
     "next": "14.1.4",
@@ -28,6 +24,10 @@
     "zod": "^3.23.6"
   },
   "devDependencies": {
+    "@swc/jest": "^0.2.36",
+    "@testing-library/jest-dom": "^6.4.2",
+    "@testing-library/react": "^14.2.2",
+    "@types/jest": "^29.5.12",
     "@types/cookies": "^0.9.0",
     "@types/node": "^20",
     "@types/react": "^18",

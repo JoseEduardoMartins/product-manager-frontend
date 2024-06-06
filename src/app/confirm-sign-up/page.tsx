@@ -1,29 +1,10 @@
 'use client';
 
 import { Button, Form, FormField } from '@/components/form';
-import { AuthContext } from '@/contexts/AuthContext';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useContext } from 'react';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-
-const confirmSignUpSchema = z.object({
-  security_code: z
-    .string({
-      message: 'Campo de preenchimento obrigatório'
-    })
-    .min(6, 'Campo precisa de no minimo 6 caracter')
-    .max(6, 'Campo pode ter no maximo 6 caracteres')
-});
-
-type ConfirmSignUpType = z.infer<typeof confirmSignUpSchema>;
+import { useConfirmSignUp } from './useConfirmSignUp';
 
 const ConfirmSignUp = () => {
-  const { confirmSignUp } = useContext(AuthContext);
-
-  const methods = useForm<ConfirmSignUpType>({
-    resolver: zodResolver(confirmSignUpSchema)
-  });
+  const { methods, handleSubmit } = useConfirmSignUp();
 
   return (
     <main className="w-full min-h-screen bg-zinc-200 py-4 px-4">
@@ -36,7 +17,7 @@ const ConfirmSignUp = () => {
             <h4 className="break-inside-avoid font-body text-xl font-bold ">
               Confirme a sua conta
             </h4>
-            <Form methods={methods} handleSubmit={confirmSignUp}>
+            <Form methods={methods} handleSubmit={handleSubmit}>
               <FormField
                 label="Condigo de segurança"
                 name="security_code"

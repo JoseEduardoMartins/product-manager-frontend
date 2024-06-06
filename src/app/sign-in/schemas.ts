@@ -17,5 +17,3 @@ export const signInSchema = z.object({
     .min(8, 'A senha precisa de no minimo 8 caracteres')
     .max(50, 'A senha pode ter no maximo 50 caracteres')
 });
-
-export type SignInType = z.infer<typeof signInSchema>;

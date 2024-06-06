@@ -1,18 +1,10 @@
 'use client';
 
 import { Button, Form, FormField } from '@/components/form';
-import { AuthContext } from '@/contexts/AuthContext';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useContext } from 'react';
-import { useForm } from 'react-hook-form';
-import { SignInType, signInSchema } from './formUtils';
+import { useSignIn } from './useSignIn';
 
 const SignIn = () => {
-  const { signIn } = useContext(AuthContext);
-
-  const methods = useForm<SignInType>({
-    resolver: zodResolver(signInSchema)
-  });
+  const { methods, handleSubmit } = useSignIn();
 
   return (
     <main className="w-full min-h-screen bg-zinc-200 py-4 px-4">
@@ -25,7 +17,7 @@ const SignIn = () => {
             <h4 className="break-inside-avoid font-body text-xl font-bold ">
               Entre com a sua conta
             </h4>
-            <Form methods={methods} handleSubmit={signIn}>
+            <Form methods={methods} handleSubmit={handleSubmit}>
               <FormField
                 label="E-mail"
                 name="email"
@@ -39,6 +31,12 @@ const SignIn = () => {
                 type="password"
                 required={true}
               />
+              <a
+                className="font-bold text-lime-600 hover:cursor-pointer hover:underline  false"
+                href="/password-recovery"
+              >
+                Esqueci minha senha
+              </a>
               <Button>Entrar</Button>
             </Form>
             <h2 className="break-inside-avoid font-body text-subtitle1 font-semi-bold ">

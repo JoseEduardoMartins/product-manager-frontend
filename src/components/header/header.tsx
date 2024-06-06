@@ -1,15 +1,15 @@
-import { AuthContext } from '@/contexts/AuthContext';
-import { useRouter } from 'next/navigation';
-import { useContext, useState } from 'react';
 import { FaShoppingCart, FaUser } from 'react-icons/fa';
 import { InputSearch } from '../form/input';
-import { Menu } from './menu';
+import { Menu } from '../menu';
+import { useHeader } from './useHeader';
+import { useRouter } from 'next/navigation';
+import { Box } from '../box';
 
 export const Header = () => {
   const router = useRouter();
 
-  const { user, isAuthenticated, signOut } = useContext(AuthContext);
-  const [menuIsVisible, setmenuIsVisible] = useState(false);
+  const { user, isAuthenticated, menuIsVisible, setmenuIsVisible, manuItems } =
+    useHeader();
 
   return (
     <>
@@ -19,12 +19,7 @@ export const Header = () => {
         </a>
         <InputSearch />
         <div className="flex flex-row justify-between items-center gap-8">
-          <div className="relative">
-            <FaShoppingCart className="size-5 cursor-pointer" />
-            {/* <span className="absolute top-0 right-0 border rounded-full bg-white text-black font-bold size-5 flex items-center flex-row justify-center">
-            0
-          </span> */}
-          </div>
+          <FaShoppingCart className="size-5 cursor-pointer" />
           <div>
             <FaUser
               className="size-5 cursor-pointer"
@@ -35,11 +30,21 @@ export const Header = () => {
               }
             />
             {menuIsVisible && (
-              <Menu
-                user={user}
-                signOut={signOut}
-                setIsVisible={setmenuIsVisible}
-              />
+              <Box className="absolute top-20 right-2 text-black right-0">
+                <div className="pl-5 py-4">
+                  <div>
+                    <h3 className="break-inside-avoid font-body text-sm text-subtitle2 font-semi-bold ">
+                      {user?.name}
+                    </h3>
+                  </div>
+                  <div>
+                    <div className="break-inside-avoid font-body text-xs text-caption font-regular text-gray-600">
+                      {user?.email}
+                    </div>
+                  </div>
+                </div>
+                <Menu items={manuItems} />
+              </Box>
             )}
           </div>
         </div>
