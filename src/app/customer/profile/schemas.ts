@@ -3,7 +3,7 @@ import { formatPhone } from '@/utils/formatters/number-formatter';
 import { validateCPF } from '@/utils/validators/number-validator';
 import { z } from 'zod';
 
-export const profileSchema = z.object({
+export const userSchema = z.object({
   name: z
     .string({
       message: 'Campo de preenchimento obrigatório'

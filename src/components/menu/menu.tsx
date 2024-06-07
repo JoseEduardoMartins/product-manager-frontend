@@ -5,7 +5,7 @@ export type MenuType = {
 };
 
 export const Menu = ({ items }: MenuType) => (
-  <div className="flex flex-col">
+  <div className="flex flex-col gap-2">
     {items?.map((item, index) => <MenuItem key={index} {...item} />)}
   </div>
 );

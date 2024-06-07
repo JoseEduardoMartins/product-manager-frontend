@@ -1,4 +1,4 @@
 import { z } from 'zod';
-import { profileSchema } from './schemas';
+import { userSchema } from './schemas';
 
-export type ProfileType = z.infer<typeof profileSchema>;
+export type UserType = z.infer<typeof userSchema>;

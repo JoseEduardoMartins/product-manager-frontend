@@ -2,14 +2,14 @@ import { AuthContext } from '@/contexts/AuthContext';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useContext } from 'react';
 import { useForm } from 'react-hook-form';
-import { profileSchema } from './schemas';
-import { ProfileType } from './types';
+import { userSchema } from './schemas';
+import { UserType } from './types';
 
 export const useProfile = () => {
   const { signUp } = useContext(AuthContext);
 
-  const methods = useForm<ProfileType>({
-    resolver: zodResolver(profileSchema)
+  const methods = useForm<UserType>({
+    resolver: zodResolver(userSchema)
   });
 
   return {

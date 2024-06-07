@@ -13,20 +13,34 @@ const Profile = () => {
           Dados pessoais
         </h4>
         <Form methods={methods} handleSubmit={handleSubmit}>
-          <FormField label="Nome" name="name" type="text" required={true} />
+          <FormField
+            label="Nome"
+            name="name"
+            type="text"
+            required={true}
+            size="small"
+          />
           <FormField
             label="Data de nascimento"
             name="birthdate"
             type="date"
             required={true}
+            size="small"
           />
-          <FormField label="Telefone" name="phone" type="tel" required={true} />
+          <FormField
+            label="Telefone"
+            name="phone"
+            type="tel"
+            required={true}
+            size="small"
+          />
           <FormField
             label="Cpf"
             name="tax_id"
             type="text"
             mask="###.###.###-##"
             required={true}
+            size="small"
           />
           <FormField
             label="E-mail"
@@ -34,48 +48,75 @@ const Profile = () => {
             type="email"
             placeholder="nome@email.com"
             required={true}
+            size="small"
           />
           <FormField
             label="Senha"
             name="password"
             type="password"
             required={true}
+            size="small"
           />
           <Button>Salvar</Button>
         </Form>
       </div>
       <div className="basis-1/2 p-8 flex flex-col gap-y-4 text-[#212B36]">
         <h4 className="break-inside-avoid font-body text-xl font-bold ">
-          Dados pessoais
+          Endereço
         </h4>
         <Form methods={methods} handleSubmit={handleSubmit}>
-          <FormField label="Nome" name="name" type="text" required={true} />
           <FormField
-            label="Data de nascimento"
-            name="birthdate"
-            type="date"
-            required={true}
-          />
-          <FormField label="Telefone" name="phone" type="tel" required={true} />
-          <FormField
-            label="Cpf"
-            name="tax_id"
+            label="Cep"
+            name="zipcode"
             type="text"
-            mask="###.###.###-##"
+            mask="#####-##"
             required={true}
+            size="small"
           />
           <FormField
-            label="E-mail"
-            name="email"
-            type="email"
-            placeholder="nome@email.com"
+            label="Pais"
+            name="country"
+            type="text"
             required={true}
+            size="small"
           />
           <FormField
-            label="Senha"
-            name="password"
-            type="password"
+            label="Estado"
+            name="state"
+            type="text"
             required={true}
+            size="small"
+          />
+          <FormField
+            label="Cidade"
+            name="city"
+            type="text"
+            required={true}
+            size="small"
+          />
+          <FormField
+            label="Rua"
+            name="street"
+            type="text"
+            placeholder="Ex: Rua Padre Bento Ibañez"
+            required={true}
+            size="small"
+          />
+          <FormField
+            label="Numero"
+            name="number"
+            type="number"
+            placeholder="Ex: 85"
+            required={true}
+            size="small"
+          />
+          <FormField
+            label="Complemento"
+            name="number"
+            type="text"
+            placeholder="Ex: Sala, apartamento..."
+            required={true}
+            size="small"
           />
           <Button>Salvar</Button>
         </Form>

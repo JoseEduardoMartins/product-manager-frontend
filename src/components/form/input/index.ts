@@ -1,7 +1,15 @@
 import { InputDate } from './inputDate';
 import { InputMask } from './inputMask';
+import { InputNumber } from './inputNumber';
 import { InputPassword } from './inputPassword';
 import { InputSearch } from './inputSearch';
 import { InputText } from './inputText';
 
-export { InputDate, InputMask, InputPassword, InputSearch, InputText };
+export {
+  InputDate,
+  InputMask,
+  InputNumber,
+  InputPassword,
+  InputSearch,
+  InputText
+};
