@@ -5,16 +5,23 @@ import {
   InputMask,
   InputNumber,
   InputPassword,
+  InputSelect,
   InputText
 } from './input';
 import { Label } from './label';
 
+export type OptionType = {
+  label: string;
+  value: string;
+};
+
 export type FormFieldType = {
   label: string;
   name: string;
-  type: 'number' | 'text' | 'tel' | 'date' | 'email' | 'password';
+  type: 'date' | 'email' | 'number' | 'password' | 'select' | 'text' | 'tel';
   mask?: string;
   placeholder?: string;
+  options?: OptionType[];
   required?: boolean;
   size?: 'small' | 'average' | 'big';
   inputFirstIcon?: IconType;
@@ -27,6 +34,7 @@ export const FormField = ({
   type,
   mask,
   placeholder,
+  options,
   required = false,
   size = 'average',
   inputFirstIcon,
@@ -94,6 +102,14 @@ export const FormField = ({
           size={size}
           firstIcon={inputFirstIcon}
           lastIcon={inputLastIcon}
+        />
+      )}
+      {type === 'select' && options?.length && (
+        <InputSelect
+          name={name}
+          required={required}
+          size={size}
+          options={options}
         />
       )}
     </div>

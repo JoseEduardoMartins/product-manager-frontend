@@ -6,6 +6,21 @@ import { useProfile } from './useProfile';
 const Profile = () => {
   const { methods, handleSubmit } = useProfile();
 
+  const optionsCountry = [
+    {
+      label: 'Brasil',
+      value: '1'
+    },
+    {
+      label: 'Argentina',
+      value: '2'
+    },
+    {
+      label: 'Peru',
+      value: '3'
+    }
+  ];
+
   return (
     <div className="w-full flex flex-row">
       <div className="basis-1/2 p-8 flex flex-col gap-y-4 text-[#212B36]">
@@ -70,13 +85,15 @@ const Profile = () => {
             name="zipcode"
             type="text"
             mask="#####-##"
+            placeholder="00000-000"
             required={true}
             size="small"
           />
           <FormField
             label="Pais"
             name="country"
-            type="text"
+            type="select"
+            options={optionsCountry}
             required={true}
             size="small"
           />
