@@ -20,7 +20,11 @@ export const formatZipcode = (cep: string) => {
   return cleaned.replace(/(\d{5})(\d{3})/, '$1-$2');
 };
 
-export const formatMoney = (currency: number) => {
-  if (!currency) return;
-  return `R$ ${currency.toFixed(2)}`;
-};
+const BRL = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL'
+});
+
+/** 299.9 → "R$ 299,90" (antes: zero sumia e o separador era ponto). */
+export const formatMoney = (value?: number | null) =>
+  value == null || Number.isNaN(Number(value)) ? '' : BRL.format(Number(value));

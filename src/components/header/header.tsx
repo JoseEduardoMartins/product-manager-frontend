@@ -4,6 +4,7 @@ import { Menu } from '../menu';
 import { useHeader } from './useHeader';
 import { useRouter } from 'next/navigation';
 import { Box } from '../box';
+import Link from 'next/link';
 
 export const Header = () => {
   const router = useRouter();
@@ -19,7 +20,9 @@ export const Header = () => {
         </a>
         <InputSearch />
         <div className="flex flex-row justify-between items-center gap-8">
-          <FaShoppingCart className="size-5 cursor-pointer" />
+          <Link href="/cart" aria-label="Carrinho">
+            <FaShoppingCart className="size-5 cursor-pointer" />
+          </Link>
           <div>
             <FaUser
               className="size-5 cursor-pointer"
