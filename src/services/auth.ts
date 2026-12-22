@@ -1,42 +1,12 @@
 import http from '../config/http';
+import { User } from '@/types/user';
 
-interface User {
-  id: number;
-  name: string;
-  birthdate: Date;
-  phone: string;
-  tax_id: string;
-  email: string;
-  address_id?: number;
-  photo?: string;
-}
-
-type SignInDataType = {
+export type SignInDataType = {
   email: string;
   password: string;
 };
 
-type SignInResponseType = {
-  token: string;
-  user: User;
-};
-
-const signInRequest = async ({
-  email,
-  password
-}: SignInDataType): Promise<SignInResponseType> => {
-  // eslint-disable-next-line no-useless-catch
-  try {
-    const { data } = await http.post(`/auth/login/`, { email, password });
-    const { token, user } = data;
-
-    return { token, user };
-  } catch (error) {
-    throw error;
-  }
-};
-
-type SignUpDataType = {
+export type SignUpDataType = {
   name: string;
   birthdate: Date;
   phone: string;
@@ -45,40 +15,32 @@ type SignUpDataType = {
   password: string;
 };
 
-type SignUpResponseType = {
-  id: number;
+export const signInRequest = async (
+  credentials: SignInDataType
+): Promise<{ token: string; user: User }> => {
+  const { data } = await http.post('/auth/login', credentials);
+  return data;
 };
 
-const signUpRequest = async (
+export const signUpRequest = async (
   user: SignUpDataType
-): Promise<SignUpResponseType> => {
-  // eslint-disable-next-line no-useless-catch
-  try {
-    const { data } = await http.post(`/auth/register/`, user);
-    return data;
-  } catch (error) {
-    throw error;
-  }
+): Promise<{ id: number }> => {
+  const { data } = await http.post('/auth/register', user);
+  return data;
 };
 
-type ConfirmSignUpDataType = {
+export const confirmSignUpRequest = async (payload: {
   email: string;
   security_code: string;
+}): Promise<void> => {
+  await http.post('/auth/confirm', payload);
 };
 
-const confirmSignUpRequest = async ({
-  email,
-  security_code
-}: ConfirmSignUpDataType): Promise<void> => {
-  // eslint-disable-next-line no-useless-catch
-  try {
-    await http.post(`/auth/confirm/`, {
-      email,
-      security_code
-    });
-  } catch (error) {
-    throw error;
-  }
+export const meRequest = async (): Promise<User> => {
+  const { data } = await http.get('/auth/me');
+  return data;
 };
 
-export { signInRequest, signUpRequest, confirmSignUpRequest };
+export const signOutRequest = async (): Promise<void> => {
+  await http.post('/auth/logout');
+};
