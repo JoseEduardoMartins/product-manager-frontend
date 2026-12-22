@@ -19,7 +19,14 @@ const ConfirmSignUp = () => {
             </h4>
             <Form methods={methods} handleSubmit={handleSubmit}>
               <FormField
-                label="Condigo de segurança"
+                label="E-mail"
+                name="email"
+                type="email"
+                placeholder="nome@email.com"
+                required={true}
+              />
+              <FormField
+                label="Código de segurança"
                 name="security_code"
                 type="text"
                 required={true}

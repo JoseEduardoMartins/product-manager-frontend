@@ -2,6 +2,7 @@
 
 import { Button, Form, FormField } from '@/components/form';
 import { useSignUp } from './useSignUp';
+import { PHONE_MASK } from '@/utils/validators/user-fields';
 
 const SignUp = () => {
   const { methods, handleSubmit } = useSignUp();
@@ -28,7 +29,9 @@ const SignUp = () => {
               <FormField
                 label="Telefone"
                 name="phone"
-                type="tel"
+                type="text"
+                mask={PHONE_MASK}
+                placeholder="(48) 99999-9999"
                 required={true}
               />
               <FormField

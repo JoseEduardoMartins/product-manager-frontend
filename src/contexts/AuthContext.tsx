@@ -1,104 +1,111 @@
 'use client';
 
+import { TOKEN_COOKIE } from '@/config/http';
 import {
+  SignInDataType,
+  SignUpDataType,
+  confirmSignUpRequest,
+  meRequest,
   signInRequest,
-  signUpRequest,
-  confirmSignUpRequest
+  signOutRequest,
+  signUpRequest
 } from '@/services/auth';
+import { User } from '@/types/user';
 import { useRouter } from 'next/navigation';
-import { destroyCookie, setCookie } from 'nookies';
-import { ReactNode, createContext, useState } from 'react';
+import { destroyCookie, parseCookies, setCookie } from 'nookies';
+import {
+  ReactNode,
+  createContext,
+  useCallback,
+  useEffect,
+  useState
+} from 'react';
 
-export type User = {
-  id: number;
-  name: string;
-  birthdate: Date;
-  phone: string;
-  tax_id: string;
-  email: string;
-  password?: string;
-  address_id?: number;
-  photo?: string;
-};
-
-type SignInType = {
-  email: string;
-  password: string;
-};
-
-type SignUpType = {
-  name: string;
-  birthdate: Date;
-  phone: string;
-  tax_id: string;
-  email: string;
-  password: string;
-};
-
-type ConfirmSignUpType = {
-  security_code: string;
-};
+export type { User };
 
 type AuthContextType = {
   user: User | null;
   isAuthenticated: boolean;
-  signIn: (data: SignInType) => Promise<void>;
-  signUp: (data: SignUpType) => Promise<void>;
-  confirmSignUp: (data: ConfirmSignUpType) => Promise<void>;
+  isLoading: boolean;
+  signIn: (data: SignInDataType) => Promise<void>;
+  signUp: (data: SignUpDataType) => Promise<void>;
+  confirmSignUp: (data: {
+    email: string;
+    security_code: string;
+  }) => Promise<void>;
   signOut: () => Promise<void>;
-};
-
-type AuthProviderType = {
-  children: ReactNode;
+  refreshUser: () => Promise<void>;
 };
 
 export const AuthContext = createContext({} as AuthContextType);
 
-export function AuthProvider({ children }: AuthProviderType) {
+const ONE_HOUR = 60 * 60;
+
+export function AuthProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
 
   const [user, setUser] = useState<User | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const isAuthenticated = !!user;
+  const refreshUser = useCallback(async () => {
+    try {
+      setUser(await meRequest());
+    } catch {
+      destroyCookie(undefined, TOKEN_COOKIE, { path: '/' });
+      setUser(null);
+    }
+  }, []);
 
-  async function signIn({ email, password }: SignInType) {
-    const { user, token } = await signInRequest({ email, password });
+  // Restaura a sessão depois de um reload.
+  useEffect(() => {
+    if (!parseCookies()[TOKEN_COOKIE]) {
+      setIsLoading(false);
+      return;
+    }
+    refreshUser().finally(() => setIsLoading(false));
+  }, [refreshUser]);
 
+  async function signIn(credentials: SignInDataType) {
+    const { user, token } = await signInRequest(credentials);
+
+    setCookie(undefined, TOKEN_COOKIE, token, { maxAge: ONE_HOUR, path: '/' });
     setUser(user);
-    setCookie(undefined, 'productManager.token', token, {
-      maxAge: 60 * 60 * 1 //1 hour
-    });
 
-    router.push('/');
+    const redirect = new URLSearchParams(window.location.search).get(
+      'redirect'
+    );
+    router.push(redirect?.startsWith('/') ? redirect : '/');
   }
 
-  async function signUp(user: SignUpType) {
-    const { id } = await signUpRequest(user);
-
-    setUser({ id, ...user });
-
-    router.push('/confirm-sign-up');
+  async function signUp(data: SignUpDataType) {
+    await signUpRequest(data);
+    router.push(`/confirm-sign-up?email=${encodeURIComponent(data.email)}`);
   }
 
-  async function confirmSignUp({ security_code }: ConfirmSignUpType) {
-    if (user?.email)
-      await confirmSignUpRequest({
-        email: user.email,
-        security_code
-      });
-
-    setUser(null);
-    router.push('/sign-in');
+  async function confirmSignUp(data: { email: string; security_code: string }) {
+    await confirmSignUpRequest(data);
+    router.push('/sign-in?confirmed=1');
   }
 
   async function signOut() {
-    destroyCookie(undefined, 'productManager.token');
+    await signOutRequest().catch(() => undefined);
+    destroyCookie(undefined, TOKEN_COOKIE, { path: '/' });
     setUser(null);
+    router.push('/');
   }
 
   return (
     <AuthContext.Provider
-      value={{ user, isAuthenticated, signIn, signUp, confirmSignUp, signOut }}
+      value={{
+        user,
+        isAuthenticated: !!user,
+        isLoading,
+        signIn,
+        signUp,
+        confirmSignUp,
+        signOut,
+        refreshUser
+      }}
     >
       {children}
     </AuthContext.Provider>

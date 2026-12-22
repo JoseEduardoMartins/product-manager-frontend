@@ -14,6 +14,6 @@ export const signInSchema = z.object({
     .string({
       message: 'Campo de preenchimento obrigatório'
     })
-    .min(8, 'A senha precisa de no minimo 8 caracteres')
-    .max(50, 'A senha pode ter no maximo 50 caracteres')
+    .min(1, 'Campo de preenchimento obrigatório')
+    .max(300, 'A senha pode ter no maximo 300 caracteres')
 });
