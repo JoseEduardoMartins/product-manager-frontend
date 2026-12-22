@@ -6,7 +6,17 @@ const TRANSLATIONS: Record<string, string> = {
     'Confirme o seu e-mail antes de entrar',
   'User is not active, check your email': 'Conta inativa',
   'User is deleted, check your email': 'Conta removida',
-  'Invalid email or code': 'Código inválido ou já utilizado'
+  'Invalid email or code': 'Código inválido ou já utilizado',
+  'Product is not available': 'Produto indisponível no momento',
+  'Maximum quantity per product is 99': 'Quantidade máxima por produto é 99',
+  'quantity must not be greater than 99': 'Quantidade máxima por produto é 99',
+  'Delivery address is required':
+    'Cadastre um endereço de entrega no seu perfil antes de finalizar',
+  'Cart is empty': 'Seu carrinho está vazio',
+  'Some products in your cart are no longer available':
+    'Alguns produtos do carrinho não estão mais disponíveis: remova-os para continuar',
+  'Cart prices have changed, review your cart':
+    'Alguns preços mudaram desde que você colocou no carrinho. Confira o total e finalize de novo.'
 };
 
 /** Primeira mensagem legível de um erro da API (Nest devolve string ou string[]). */
