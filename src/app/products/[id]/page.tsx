@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { AddToCart } from '@/components/cart/add-to-cart';
 import { findProduct } from '@/services/product';
 import { formatMoney } from '@/utils/formatters/number-formatter';
 
@@ -37,6 +38,7 @@ const ProductPage = async ({ params }: ProductPageProps) => {
           {product.description && (
             <p className="text-gray-700">{product.description}</p>
           )}
+          <AddToCart productId={product.id} />
         </div>
       </section>
     </main>
