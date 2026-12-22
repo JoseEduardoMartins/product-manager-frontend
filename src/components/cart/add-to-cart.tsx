@@ -17,7 +17,9 @@ export const AddToCart = ({ productId }: AddToCartProps) => {
   const router = useRouter();
   const { isAuthenticated, isLoading } = useContext(AuthContext);
 
-  const [quantity, setQuantity] = useState(1);
+  // Texto livre para dar para apagar e digitar; o valor enviado é limitado.
+  const [quantityInput, setQuantityInput] = useState('1');
+  const quantity = clamp(Number(quantityInput));
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [added, setAdded] = useState(false);
   const [error, setError] = useState('');
@@ -54,8 +56,9 @@ export const AddToCart = ({ productId }: AddToCartProps) => {
             type="number"
             min={1}
             max={MAX_CART_QUANTITY}
-            value={quantity}
-            onChange={(event) => setQuantity(clamp(Number(event.target.value)))}
+            value={quantityInput}
+            onChange={(event) => setQuantityInput(event.target.value)}
+            onBlur={() => setQuantityInput(String(quantity))}
           />
         </label>
         <button
