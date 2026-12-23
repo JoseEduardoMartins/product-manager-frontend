@@ -19,6 +19,19 @@ describe('getApiErrorMessage', () => {
     ).toBe('E-mail ou senha inválidos');
   });
 
+  it('traduz as mensagens do carrinho e do pedido', () => {
+    expect(
+      getApiErrorMessage(
+        apiError(400, { message: 'Delivery address is required' })
+      )
+    ).toMatch(/endereço de entrega/);
+    expect(
+      getApiErrorMessage(
+        apiError(409, { message: 'Cart prices have changed, review your cart' })
+      )
+    ).toMatch(/preços mudaram/);
+  });
+
   it('usa a primeira mensagem de validação', () => {
     expect(
       getApiErrorMessage(
