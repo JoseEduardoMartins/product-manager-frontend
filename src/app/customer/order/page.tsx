@@ -16,7 +16,13 @@ const formatDate = (iso: string) =>
 const formatAddress = ({ street, number, complement, zipcode }: OrderAddress) =>
   [street, number, complement, zipcode].filter(Boolean).join(', ');
 
-const OrderCard = ({ order }: { order: Order }) => (
+type OrderCardProps = {
+  order: Order;
+  isCanceling: boolean;
+  onCancel: (order: Order) => void;
+};
+
+const OrderCard = ({ order, isCanceling, onCancel }: OrderCardProps) => (
   <article
     className="flex flex-col gap-3 rounded-lg border border-gray-200 p-4"
     aria-label={`Pedido #${order.id}`}
@@ -28,7 +34,11 @@ const OrderCard = ({ order }: { order: Order }) => (
           {formatDate(order.created_at)}
         </span>
       </div>
-      <span className="rounded-full bg-zinc-100 px-3 py-1 text-sm font-semibold">
+      <span
+        className={`rounded-full px-3 py-1 text-sm font-semibold ${
+          order.status === 'canceled' ? 'bg-red-50 text-red-700' : 'bg-zinc-100'
+        }`}
+      >
         {ORDER_STATUS_LABEL[order.status] ?? order.status}
       </span>
     </header>
@@ -48,23 +58,42 @@ const OrderCard = ({ order }: { order: Order }) => (
           Entrega: {formatAddress(order.address)}
         </span>
       )}
-      <span>
-        Total: <strong>{formatMoney(order.total)}</strong>
-      </span>
+      <div className="flex flex-row items-center gap-4">
+        {order.status === 'pending' && (
+          <button
+            type="button"
+            onClick={() => onCancel(order)}
+            disabled={isCanceling}
+            className="rounded-lg border border-red-200 px-3 py-1 text-sm font-semibold text-red-700 transition hover:bg-red-50 disabled:opacity-60"
+          >
+            {isCanceling ? 'Cancelando...' : 'Cancelar pedido'}
+          </button>
+        )}
+        <span>
+          Total: <strong>{formatMoney(order.total)}</strong>
+        </span>
+      </div>
     </footer>
   </article>
 );
 
 const Orders = () => {
-  const { orders, isLoading, error } = useOrders();
+  const { orders, isLoading, error, cancelingId, canceledId, cancel } =
+    useOrders();
   const created = useSearchParams().get('created');
 
   return (
     <div className="flex flex-col gap-y-4 p-8 text-[#212B36]">
       <h4 className="font-body text-xl font-bold">Pedidos</h4>
-      {created && (
+      {/* Depois de cancelar algo, o aviso de pedido criado deixa de fazer sentido. */}
+      {created && !canceledId && (
         <div className="rounded-lg bg-lime-50 p-3 text-lime-800" role="status">
           Pedido #{created} realizado com sucesso!
+        </div>
+      )}
+      {canceledId && (
+        <div className="rounded-lg bg-zinc-100 p-3" role="status">
+          Pedido #{canceledId} cancelado.
         </div>
       )}
       {error && (
@@ -85,7 +114,12 @@ const Orders = () => {
         </p>
       )}
       {orders.map((order) => (
-        <OrderCard key={order.id} order={order} />
+        <OrderCard
+          key={order.id}
+          order={order}
+          isCanceling={cancelingId === order.id}
+          onCancel={cancel}
+        />
       ))}
     </div>
   );
