@@ -1,4 +1,5 @@
 import { AuthContext } from '@/contexts/AuthContext';
+import { CartContext } from '@/contexts/CartContext';
 import { useRouter } from 'next/navigation';
 import { useContext, useState } from 'react';
 import { FaHeart, FaSignOutAlt, FaTruck, FaUser } from 'react-icons/fa';
@@ -8,6 +9,7 @@ export const useHeader = () => {
   const router = useRouter();
 
   const { user, isAuthenticated, signOut } = useContext(AuthContext);
+  const { count: cartCount } = useContext(CartContext);
   const [menuIsVisible, setmenuIsVisible] = useState(false);
 
   const manuItems = [
@@ -41,5 +43,12 @@ export const useHeader = () => {
     }
   ];
 
-  return { user, isAuthenticated, menuIsVisible, setmenuIsVisible, manuItems };
+  return {
+    user,
+    isAuthenticated,
+    cartCount,
+    menuIsVisible,
+    setmenuIsVisible,
+    manuItems
+  };
 };

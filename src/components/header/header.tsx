@@ -6,11 +6,22 @@ import { useRouter } from 'next/navigation';
 import { Box } from '../box';
 import Link from 'next/link';
 
+const cartLabel = (count: number) =>
+  !count
+    ? 'Carrinho'
+    : `Carrinho com ${count} ${count === 1 ? 'item' : 'itens'}`;
+
 export const Header = () => {
   const router = useRouter();
 
-  const { user, isAuthenticated, menuIsVisible, setmenuIsVisible, manuItems } =
-    useHeader();
+  const {
+    user,
+    isAuthenticated,
+    cartCount,
+    menuIsVisible,
+    setmenuIsVisible,
+    manuItems
+  } = useHeader();
 
   return (
     <>
@@ -20,8 +31,20 @@ export const Header = () => {
         </a>
         <InputSearch />
         <div className="flex flex-row justify-between items-center gap-8">
-          <Link href="/cart" aria-label="Carrinho">
+          <Link
+            href="/cart"
+            className="relative"
+            aria-label={cartLabel(cartCount)}
+          >
             <FaShoppingCart className="size-5 cursor-pointer" />
+            {cartCount > 0 && (
+              <span
+                aria-hidden
+                className="absolute -right-3 -top-2 min-w-[1.25rem] rounded-full bg-lime-600 px-1 text-center text-xs font-bold leading-5 text-white"
+              >
+                {cartCount > 99 ? '99+' : cartCount}
+              </span>
+            )}
           </Link>
           <div>
             <FaUser

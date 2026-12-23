@@ -1,11 +1,13 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { AxiosError, AxiosHeaders } from 'axios';
 import CartPage from '@/app/cart/page';
+import { CartContext } from '@/contexts/CartContext';
 import { findCart, removeCartItem, updateCartItem } from '@/services/cart';
 import { createOrder } from '@/services/order';
 import { Cart } from '@/types/cart';
 
 const push = jest.fn();
+const refreshCartCount = jest.fn();
 jest.mock('next/navigation', () => ({ useRouter: () => ({ push }) }));
 jest.mock('@/services/cart', () => ({
   findCart: jest.fn(),
@@ -16,6 +18,13 @@ jest.mock('@/services/order', () => ({ createOrder: jest.fn() }));
 
 const mocked = <T extends (...args: never[]) => unknown>(fn: T) =>
   fn as unknown as jest.MockedFunction<T>;
+
+const renderCart = () =>
+  render(
+    <CartContext.Provider value={{ count: 0, refreshCartCount }}>
+      <CartPage />
+    </CartContext.Provider>
+  );
 
 const product = (id: number, name: string, price: number) => ({
   id,
@@ -63,7 +72,7 @@ describe('página do carrinho', () => {
   });
 
   it('lista os itens com subtotal e total', async () => {
-    render(<CartPage />);
+    renderCart();
 
     expect(await screen.findByText('Camiseta')).toBeInTheDocument();
     expect(screen.getByText(/R\$\s100,00/)).toBeInTheDocument();
@@ -72,7 +81,7 @@ describe('página do carrinho', () => {
 
   it('carrinho vazio mostra o atalho para os produtos', async () => {
     mocked(findCart).mockResolvedValueOnce({ items: [], total: 0 });
-    render(<CartPage />);
+    renderCart();
 
     expect(
       await screen.findByText('Seu carrinho está vazio')
@@ -80,7 +89,7 @@ describe('página do carrinho', () => {
   });
 
   it('altera a quantidade e remove itens', async () => {
-    render(<CartPage />);
+    renderCart();
     await screen.findByText('Camiseta');
 
     fireEvent.click(screen.getAllByLabelText('Aumentar quantidade')[0]);
@@ -88,6 +97,7 @@ describe('página do carrinho', () => {
 
     fireEvent.click(screen.getByLabelText('Remover Boné'));
     await waitFor(() => expect(removeCartItem).toHaveBeenCalledWith(2));
+    await waitFor(() => expect(refreshCartCount).toHaveBeenCalled());
   });
 
   it('produto indisponível bloqueia a finalização', async () => {
@@ -101,7 +111,7 @@ describe('página do carrinho', () => {
         }
       ]
     });
-    render(<CartPage />);
+    renderCart();
 
     expect(
       await screen.findByText('Indisponível: remova para finalizar')
@@ -113,7 +123,7 @@ describe('página do carrinho', () => {
 
   it('finaliza e leva para os pedidos', async () => {
     mocked(createOrder).mockResolvedValueOnce({ id: 9 });
-    render(<CartPage />);
+    renderCart();
 
     fireEvent.click(
       await screen.findByRole('button', { name: 'Finalizar pedido' })
@@ -122,13 +132,14 @@ describe('página do carrinho', () => {
     await waitFor(() =>
       expect(push).toHaveBeenCalledWith('/customer/order?created=9')
     );
+    expect(refreshCartCount).toHaveBeenCalled();
   });
 
   it('sem endereço mostra o erro e o link do perfil', async () => {
     mocked(createOrder).mockRejectedValueOnce(
       apiError(400, 'Delivery address is required')
     );
-    render(<CartPage />);
+    renderCart();
 
     fireEvent.click(
       await screen.findByRole('button', { name: 'Finalizar pedido' })

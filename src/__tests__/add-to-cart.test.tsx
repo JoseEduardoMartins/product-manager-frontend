@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { AxiosError, AxiosHeaders } from 'axios';
 import { AddToCart } from '@/components/cart/add-to-cart';
 import { AuthContext } from '@/contexts/AuthContext';
+import { CartContext } from '@/contexts/CartContext';
 import { addCartItem } from '@/services/cart';
 
 const push = jest.fn();
@@ -9,6 +10,8 @@ jest.mock('next/navigation', () => ({ useRouter: () => ({ push }) }));
 jest.mock('@/services/cart', () => ({ addCartItem: jest.fn() }));
 
 const mockedAdd = addCartItem as jest.MockedFunction<typeof addCartItem>;
+
+const refreshCartCount = jest.fn();
 
 const renderWithAuth = (isAuthenticated: boolean) =>
   render(
@@ -19,7 +22,9 @@ const renderWithAuth = (isAuthenticated: boolean) =>
         >
       }
     >
-      <AddToCart productId={7} />
+      <CartContext.Provider value={{ count: 0, refreshCartCount }}>
+        <AddToCart productId={7} />
+      </CartContext.Provider>
     </AuthContext.Provider>
   );
 
@@ -48,6 +53,7 @@ describe('AddToCart', () => {
       'Produto adicionado'
     );
     expect(mockedAdd).toHaveBeenCalledWith(7, 3);
+    expect(refreshCartCount).toHaveBeenCalled();
     expect(screen.getByRole('link', { name: 'Ver carrinho' })).toHaveAttribute(
       'href',
       '/cart'

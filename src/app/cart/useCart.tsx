@@ -1,3 +1,4 @@
+import { CartContext } from '@/contexts/CartContext';
 import { getApiErrorMessage } from '@/services/api-error';
 import { findCart, removeCartItem, updateCartItem } from '@/services/cart';
 import { createOrder } from '@/services/order';
@@ -9,12 +10,13 @@ import {
 } from '@/types/cart';
 import { isAxiosError } from 'axios';
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useContext, useEffect, useState } from 'react';
 
 const EMPTY_CART: Cart = { items: [], total: 0 };
 
 export const useCart = () => {
   const router = useRouter();
+  const { refreshCartCount } = useContext(CartContext);
 
   const [cart, setCart] = useState<Cart>(EMPTY_CART);
   const [isLoading, setIsLoading] = useState(true);
@@ -45,6 +47,7 @@ export const useCart = () => {
     try {
       await action();
       await load();
+      refreshCartCount();
     } catch (err) {
       setError(getApiErrorMessage(err));
     } finally {
@@ -66,6 +69,7 @@ export const useCart = () => {
     setNeedsAddress(false);
     try {
       const { id } = await createOrder();
+      refreshCartCount();
       router.push(`/customer/order?created=${id}`);
     } catch (err) {
       setError(getApiErrorMessage(err));
