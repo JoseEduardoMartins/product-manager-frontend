@@ -104,12 +104,12 @@ export const FormField = ({
           lastIcon={inputLastIcon}
         />
       )}
-      {type === 'select' && options?.length && (
+      {type === 'select' && (
         <InputSelect
           name={name}
           required={required}
           size={size}
-          options={options}
+          options={options ?? []}
         />
       )}
     </div>

@@ -1,11 +1,16 @@
 import { ReactNode } from 'react';
+import { useFormContext } from 'react-hook-form';
 
 export type ButtonType = { children: ReactNode };
 
 export const Button = ({ children }: ButtonType) => {
+  // Fora de um <Form> não há contexto: o botão só não fica desabilitado.
+  const isSubmitting = useFormContext()?.formState.isSubmitting ?? false;
+
   return (
     <button
       type="submit"
+      disabled={isSubmitting}
       className="flex
         space-x-2
         items-center
@@ -34,7 +39,7 @@ export const Button = ({ children }: ButtonType) => {
         max-h-12
         justify-center"
     >
-      <span>{children}</span>
+      <span>{isSubmitting ? 'Aguarde...' : children}</span>
     </button>
   );
 };

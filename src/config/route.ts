@@ -54,7 +54,7 @@ export const routeConfiguration = [
     footerIsVisible: true
   },
   {
-    id: 9,
+    id: 10,
     path: '/customer/settings',
     headerIsVisible: true,
     footerIsVisible: true

@@ -1,10 +1,9 @@
+import { emailField } from '@/utils/validators/user-fields';
 import { z } from 'zod';
 
 export const confirmSignUpSchema = z.object({
+  email: emailField,
   security_code: z
-    .string({
-      message: 'Campo de preenchimento obrigatório'
-    })
-    .min(6, 'Campo precisa de no minimo 6 caracter')
-    .max(6, 'Campo pode ter no maximo 6 caracteres')
+    .string({ message: 'Campo de preenchimento obrigatório' })
+    .regex(/^\d{6}$/, 'Informe os 6 dígitos enviados por e-mail')
 });

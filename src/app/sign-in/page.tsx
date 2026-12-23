@@ -4,7 +4,7 @@ import { Button, Form, FormField } from '@/components/form';
 import { useSignIn } from './useSignIn';
 
 const SignIn = () => {
-  const { methods, handleSubmit } = useSignIn();
+  const { methods, handleSubmit, justConfirmed } = useSignIn();
 
   return (
     <main className="w-full min-h-screen bg-zinc-200 py-4 px-4">
@@ -17,6 +17,14 @@ const SignIn = () => {
             <h4 className="break-inside-avoid font-body text-xl font-bold ">
               Entre com a sua conta
             </h4>
+            {justConfirmed && (
+              <div
+                className="rounded-lg bg-lime-50 p-3 text-lime-800"
+                role="status"
+              >
+                Conta confirmada! Agora é só entrar.
+              </div>
+            )}
             <Form methods={methods} handleSubmit={handleSubmit}>
               <FormField
                 label="E-mail"

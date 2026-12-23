@@ -17,12 +17,16 @@ const Template = ({ children }: TemplateType) => {
   const [footerIsVisible, setfooterIsVisible] = useState<boolean>(false);
 
   useLayoutEffect(() => {
-    routeConfiguration.forEach((route) => {
-      if (route.path === pathname) {
-        setHeaderIsVisible(route.headerIsVisible);
-        setfooterIsVisible(route.footerIsVisible);
-      }
-    });
+    // Rota mais específica que casa com o caminho (/products/1 herda /products).
+    const route = routeConfiguration
+      .filter(
+        ({ path }) =>
+          path === pathname || (path !== '/' && pathname.startsWith(path + '/'))
+      )
+      .sort((a, b) => b.path.length - a.path.length)[0];
+
+    setHeaderIsVisible(route?.headerIsVisible ?? false);
+    setfooterIsVisible(route?.footerIsVisible ?? false);
   }, [pathname]);
 
   return (
