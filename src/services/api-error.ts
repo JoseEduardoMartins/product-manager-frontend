@@ -6,7 +6,8 @@ const TRANSLATIONS: Record<string, string> = {
     'Confirme o seu e-mail antes de entrar',
   'User is not active, check your email': 'Conta inativa',
   'User is deleted, check your email': 'Conta removida',
-  'Invalid email or code': 'Código inválido ou já utilizado',
+  'Invalid email or code':
+    'Código inválido, vencido ou já utilizado. Peça um novo código.',
   'Product is not available': 'Produto indisponível no momento',
   'Maximum quantity per product is 99': 'Quantidade máxima por produto é 99',
   'quantity must not be greater than 99': 'Quantidade máxima por produto é 99',

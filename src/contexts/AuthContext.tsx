@@ -79,7 +79,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   async function signUp(data: SignUpDataType) {
     await signUpRequest(data);
-    router.push(`/confirm-sign-up?email=${encodeURIComponent(data.email)}`);
+    router.push(
+      `/confirm-sign-up?email=${encodeURIComponent(data.email)}&sent=1`
+    );
   }
 
   async function confirmSignUp(data: { email: string; security_code: string }) {
