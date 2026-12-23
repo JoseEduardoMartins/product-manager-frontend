@@ -15,6 +15,8 @@ const TRANSLATIONS: Record<string, string> = {
   'Cart is empty': 'Seu carrinho está vazio',
   'Some products in your cart are no longer available':
     'Alguns produtos do carrinho não estão mais disponíveis: remova-os para continuar',
+  'Only pending orders can be canceled':
+    'Este pedido não pode mais ser cancelado',
   'Cart prices have changed, review your cart':
     'Alguns preços mudaram desde que você colocou no carrinho. Confira o total e finalize de novo.'
 };
