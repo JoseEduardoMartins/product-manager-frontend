@@ -1,10 +1,12 @@
 'use client';
 
+import { ResendCode } from '@/components/auth/resend-code';
 import { Button, Form, FormField } from '@/components/form';
+import { resendCodeRequest } from '@/services/auth';
 import { useConfirmSignUp } from './useConfirmSignUp';
 
 const ConfirmSignUp = () => {
-  const { methods, handleSubmit } = useConfirmSignUp();
+  const { methods, handleSubmit, email, justSent } = useConfirmSignUp();
 
   return (
     <main className="w-full min-h-screen bg-zinc-200 py-4 px-4">
@@ -33,6 +35,13 @@ const ConfirmSignUp = () => {
               />
               <Button>Verificar</Button>
             </Form>
+            {/* key: o cronômetro começa certo depois que a URL é lida. */}
+            <ResendCode
+              key={String(justSent)}
+              email={email}
+              request={resendCodeRequest}
+              startWithCooldown={justSent}
+            />
             <h2 className="break-inside-avoid font-body text-subtitle1 font-semi-bold ">
               Já tem uma conta?{' '}
               <a
