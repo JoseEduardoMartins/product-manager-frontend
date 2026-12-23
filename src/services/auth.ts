@@ -36,6 +36,24 @@ export const confirmSignUpRequest = async (payload: {
   await http.post('/auth/confirm', payload);
 };
 
+/** Novo código de confirmação. A API responde igual exista o e-mail ou não. */
+export const resendCodeRequest = async (email: string): Promise<void> => {
+  await http.post('/auth/resend-code', { email });
+};
+
+/** Código para redefinir a senha. A API responde igual exista o e-mail ou não. */
+export const forgotPasswordRequest = async (email: string): Promise<void> => {
+  await http.post('/auth/forgot-password', { email });
+};
+
+export const resetPasswordRequest = async (payload: {
+  email: string;
+  security_code: string;
+  password: string;
+}): Promise<void> => {
+  await http.post('/auth/reset-password', payload);
+};
+
 export const meRequest = async (): Promise<User> => {
   const { data } = await http.get('/auth/me');
   return data;
