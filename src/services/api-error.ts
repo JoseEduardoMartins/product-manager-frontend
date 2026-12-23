@@ -6,6 +6,10 @@ const TRANSLATIONS: Record<string, string> = {
     'Confirme o seu e-mail antes de entrar',
   'User is not active, check your email': 'Conta inativa',
   'User is deleted, check your email': 'Conta removida',
+  'Too many failed login attempts, try again later':
+    'Muitas senhas erradas seguidas: por segurança, o login desta conta está bloqueado por alguns minutos. Use "Esqueci minha senha" para entrar agora.',
+  'Too many requests, try again later':
+    'Muitas tentativas em pouco tempo. Aguarde um minuto e tente de novo.',
   'Invalid email or code':
     'Código inválido, vencido ou já utilizado. Peça um novo código.',
   'Product is not available': 'Produto indisponível no momento',

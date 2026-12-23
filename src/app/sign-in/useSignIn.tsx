@@ -9,6 +9,18 @@ import { SignInType } from './types';
 
 const UNVERIFIED = 'User is not verified, check your email';
 
+/** Conta bloqueada por senhas erradas: a API diz quantos segundos faltam. */
+const lockedMessage = (error: unknown): string | null => {
+  if (!isAxiosError(error) || error.response?.status !== 429) return null;
+  const seconds = Number(error.response.data?.retry_after);
+  if (!seconds) return null;
+
+  const minutes = Math.ceil(seconds / 60);
+  return `Muitas senhas erradas seguidas: por segurança, o login desta conta está bloqueado por ${minutes} ${
+    minutes === 1 ? 'minuto' : 'minutos'
+  }. Use "Esqueci minha senha" para entrar agora.`;
+};
+
 const isUnverified = (message: unknown) =>
   Array.isArray(message)
     ? message.includes(UNVERIFIED)
@@ -39,7 +51,9 @@ export const useSignIn = () => {
       // Conta sem e-mail confirmado: oferece o caminho para confirmar.
       if (isAxiosError(error) && isUnverified(error.response?.data?.message))
         setUnconfirmedEmail(data.email);
-      methods.setError('root', { message: getApiErrorMessage(error) });
+      methods.setError('root', {
+        message: lockedMessage(error) ?? getApiErrorMessage(error)
+      });
     }
   };
 
