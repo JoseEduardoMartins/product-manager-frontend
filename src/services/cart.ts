@@ -6,6 +6,12 @@ export const findCart = async (): Promise<Cart> => {
   return data;
 };
 
+/** Soma das quantidades do carrinho, para o ícone do header. */
+export const countCart = async (): Promise<number> => {
+  const { data } = await http.get('/cart/count');
+  return data.count;
+};
+
 export const addCartItem = async (
   product_id: number,
   quantity = 1

@@ -1,6 +1,7 @@
 'use client';
 
 import { AuthContext } from '@/contexts/AuthContext';
+import { CartContext } from '@/contexts/CartContext';
 import { getApiErrorMessage } from '@/services/api-error';
 import { addCartItem } from '@/services/cart';
 import { MAX_CART_QUANTITY } from '@/types/cart';
@@ -16,6 +17,7 @@ const clamp = (value: number) =>
 export const AddToCart = ({ productId }: AddToCartProps) => {
   const router = useRouter();
   const { isAuthenticated, isLoading } = useContext(AuthContext);
+  const { refreshCartCount } = useContext(CartContext);
 
   // Texto livre para dar para apagar e digitar; o valor enviado é limitado.
   const [quantityInput, setQuantityInput] = useState('1');
@@ -39,6 +41,7 @@ export const AddToCart = ({ productId }: AddToCartProps) => {
     try {
       await addCartItem(productId, quantity);
       setAdded(true);
+      refreshCartCount();
     } catch (err) {
       setError(getApiErrorMessage(err));
     } finally {
