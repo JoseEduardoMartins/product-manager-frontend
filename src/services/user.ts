@@ -4,7 +4,6 @@ export type UpdateUserDataType = Partial<{
   name: string;
   birthdate: Date | string;
   phone: string;
-  password: string;
   address_id: number;
 }>;
 

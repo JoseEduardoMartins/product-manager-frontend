@@ -43,8 +43,7 @@ export const useProfile = () => {
     userMethods.reset({
       name: user.name,
       birthdate: user.birthdate?.slice(0, 10) as unknown as Date,
-      phone: applyMask({ value: user.phone, mask: PHONE_MASK }),
-      password: ''
+      phone: applyMask({ value: user.phone, mask: PHONE_MASK })
     });
   }, [user, userMethods]);
 
@@ -107,14 +106,11 @@ export const useProfile = () => {
     );
   }, [cities, addressMethods]);
 
-  const submitUser = async ({ password, ...data }: UserType) => {
+  const submitUser = async (data: UserType) => {
     if (!user) return;
     setUserSaved(false);
     try {
-      await updateUserRequest(user.id, {
-        ...data,
-        ...(password ? { password } : {})
-      });
+      await updateUserRequest(user.id, data);
       await refreshUser();
       setUserSaved(true);
     } catch (error) {
