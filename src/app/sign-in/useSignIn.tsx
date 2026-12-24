@@ -37,6 +37,12 @@ export const useSignIn = () => {
       setNotice('Conta confirmada! Agora é só entrar.');
     else if (params.get('reset') === '1')
       setNotice('Senha alterada! Entre com a senha nova.');
+    else if (params.get('expired') === '1')
+      setNotice(
+        'Sua sessão foi encerrada (a senha foi trocada ou você saiu de todos os aparelhos). Entre de novo.'
+      );
+    else if (params.get('signed_out') === 'all')
+      setNotice('Você saiu de todos os aparelhos.');
   }, []);
 
   const methods = useForm<SignInType>({

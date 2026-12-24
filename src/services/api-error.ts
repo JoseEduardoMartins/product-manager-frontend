@@ -10,6 +10,10 @@ const TRANSLATIONS: Record<string, string> = {
     'Muitas senhas erradas seguidas: por segurança, o login desta conta está bloqueado por alguns minutos. Use "Esqueci minha senha" para entrar agora.',
   'Too many requests, try again later':
     'Muitas tentativas em pouco tempo. Aguarde um minuto e tente de novo.',
+  'Current password is incorrect': 'Senha atual incorreta',
+  'New password must be different from the current one':
+    'A senha nova precisa ser diferente da atual',
+  'Session revoked, sign in again': 'Sua sessão foi encerrada. Entre de novo.',
   'Invalid email or code':
     'Código inválido, vencido ou já utilizado. Peça um novo código.',
   'Product is not available': 'Produto indisponível no momento',

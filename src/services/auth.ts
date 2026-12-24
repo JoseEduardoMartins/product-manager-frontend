@@ -62,3 +62,17 @@ export const meRequest = async (): Promise<User> => {
 export const signOutRequest = async (): Promise<void> => {
   await http.post('/auth/logout');
 };
+
+/** Troca a senha de quem está logado. Devolve o token novo (os outros caem). */
+export const changePasswordRequest = async (payload: {
+  current_password: string;
+  password: string;
+}): Promise<{ token: string }> => {
+  const { data } = await http.post('/auth/change-password', payload);
+  return data;
+};
+
+/** Encerra a sessão em todos os aparelhos, inclusive neste. */
+export const logoutAllRequest = async (): Promise<void> => {
+  await http.post('/auth/logout-all');
+};
