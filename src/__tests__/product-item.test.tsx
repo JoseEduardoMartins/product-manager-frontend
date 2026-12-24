@@ -1,6 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import { ProductItem } from '@/components/products/product-item';
 
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({ push: jest.fn() })
+}));
+
 describe('ProductItem', () => {
   it('mostra nome, marca, preço e link do produto', () => {
     render(
@@ -23,5 +27,8 @@ describe('ProductItem', () => {
     expect(screen.getByText(/R\$\s299,90/)).toBeInTheDocument();
     expect(screen.getByRole('link')).toHaveAttribute('href', '/products/7');
     expect(screen.getByRole('img')).toHaveAttribute('alt', 'Tênis Corrida');
+    expect(
+      screen.getByRole('button', { name: 'Adicionar aos favoritos' })
+    ).toBeInTheDocument();
   });
 });

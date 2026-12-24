@@ -64,12 +64,16 @@ const Profile = () => {
             required
             size="small"
           />
-          <FormField
-            label="Nova senha (deixe em branco para manter)"
-            name="password"
-            type="password"
-            size="small"
-          />
+          <p className="text-sm text-gray-600">
+            Para trocar a senha, vá em{' '}
+            <a
+              className="font-bold text-lime-600 hover:underline"
+              href="/customer/settings"
+            >
+              Configurações
+            </a>
+            .
+          </p>
           <Button>Salvar</Button>
         </Form>
       </div>

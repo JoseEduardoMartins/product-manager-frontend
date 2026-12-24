@@ -8,15 +8,7 @@ import { z } from 'zod';
 export const userSchema = z.object({
   name: nameField,
   birthdate: birthdateField,
-  phone: phoneField,
-  // Em branco = mantém a senha atual.
-  password: z
-    .string()
-    .max(50, 'Campo pode ter no maximo 50 caracteres')
-    .refine((value) => !value || value.length >= 8, {
-      message: 'Campo precisa de no minimo 8 caracteres'
-    })
-    .optional()
+  phone: phoneField
 });
 
 const selectId = z.coerce
