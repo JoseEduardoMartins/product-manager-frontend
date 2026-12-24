@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { AddToCart } from '@/components/cart/add-to-cart';
+import { FavoriteButton } from '@/components/favorites/favorite-button';
 import { findProduct } from '@/services/product';
 import { formatMoney } from '@/utils/formatters/number-formatter';
 
@@ -31,7 +32,10 @@ const ProductPage = async ({ params }: ProductPageProps) => {
               {product.brand}
             </span>
           )}
-          <h1 className="text-3xl font-bold">{product.name}</h1>
+          <div className="flex flex-row items-start justify-between gap-4">
+            <h1 className="text-3xl font-bold">{product.name}</h1>
+            <FavoriteButton productId={product.id} />
+          </div>
           <span className="text-2xl font-bold text-lime-700">
             {formatMoney(product.price)}
           </span>
